@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Day — Saturday 5 December 2026</title>
+<style>
+  @page { margin: 0; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 1024px; height: 1024px;
+    background: #f3eee3;
+    color: #17130e;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    position: relative;
+    width: 1024px; height: 1024px;
+    padding: 40px 46px 0 46px;
+    box-sizing: border-box;
+    background: #f3eee3;
+    overflow: hidden;
+    font-family: "Liberation Serif", "DejaVu Serif", serif;
+  }
+  .sans { font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif; }
+
+  .rule      { height: 1px; background: #17130e; opacity: .55; }
+  .rule-thin { height: 1px; background: #17130e; opacity: .32; }
+  .rule-red  { height: 5px; background: #b31b1b; }
+
+  /* ---------- top strip ---------- */
+  .topstrip {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 11.5px; letter-spacing: .19em; text-transform: uppercase;
+    padding: 7px 0 8px;
+    color: #17130e;
+  }
+  .topstrip .mid { opacity: .62; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 16px 0 10px;
+  }
+  .masthead h1 {
+    margin: 0;
+    font-size: 92px; line-height: .82; letter-spacing: -.018em;
+    font-weight: 700;
+  }
+  .masthead h1 .light { font-weight: 400; font-style: italic; letter-spacing: -.03em; }
+  .mast-meta {
+    text-align: right;
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 10.5px; line-height: 1.62; letter-spacing: .17em;
+    text-transform: uppercase; opacity: .8;
+    padding-bottom: 4px;
+  }
+
+  /* ---------- dateline ---------- */
+  .dateline {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 13px 0 12px;
+  }
+  .dateline .day {
+    font-size: 46px; font-weight: 700; letter-spacing: .005em;
+    font-variant: normal; white-space: nowrap;
+  }
+  .dateline .day .small { font-size: 46px; font-weight: 400; }
+  .dateline .stamp {
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    opacity: .68; white-space: nowrap; padding-bottom: 6px;
+  }
+
+  /* ---------- lead ---------- */
+  .lead { display: flex; gap: 22px; padding-top: 16px; }
+  .lead-text { flex: 1 1 auto; }
+  .kicker {
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: #b31b1b; margin-bottom: 7px; font-weight: 700;
+  }
+  .kicker .sep { color: #17130e; opacity: .35; font-weight: 400; }
+  .kicker .plain { color: #17130e; opacity: .72; font-weight: 400; }
+  .lead h2 {
+    margin: 0 0 9px;
+    font-size: 43px; line-height: 1.03; letter-spacing: -.014em;
+    font-weight: 700;
+  }
+  .lead .dek {
+    font-size: 15.5px; line-height: 1.36; color: #3d342a;
+    max-width: 690px;
+  }
+  .lead-pic {
+    flex: 0 0 118px; padding-top: 20px; color: #17130e;
+  }
+
+  /* ---------- grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 34px;
+    padding-top: 4px;
+  }
+  .cell {
+    display: flex; gap: 12px;
+    padding: 15px 0 13px;
+    border-top: 1px solid rgba(23,19,14,.30);
+  }
+  .cell:nth-child(1), .cell:nth-child(2) { border-top: 1px solid rgba(23,19,14,.55); }
+  .cell-pic { flex: 0 0 42px; color: #17130e; padding-top: 3px; }
+  .cell-body { flex: 1 1 auto; min-width: 0; }
+  .cell h3 {
+    margin: 0 0 5px;
+    font-size: 19.5px; line-height: 1.11; letter-spacing: -.006em;
+    font-weight: 700;
+  }
+  .cell p {
+    margin: 0;
+    font-size: 12.6px; line-height: 1.34; color: #3d342a;
+  }
+
+  /* ---------- rail ---------- */
+  .rail { padding-top: 4px; }
+  .rail-head {
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 10.5px; letter-spacing: .21em; text-transform: uppercase;
+    font-weight: 700; color: #b31b1b;
+    padding: 9px 0 9px;
+  }
+  .rail ul { margin: 0; padding: 0; list-style: none; }
+  .rail li {
+    font-size: 12.4px; line-height: 1.38; color: #2b241b;
+    padding: 8px 0 8.5px;
+    border-top: 1px solid rgba(23,19,14,.18);
+  }
+  .rail li b {
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    color: #17130e; margin-right: 8px; font-weight: 700;
+  }
+
+  /* ---------- footer ---------- */
+  .foot {
+    position: absolute; left: 46px; right: 46px; bottom: 18px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-size: 9.6px; letter-spacing: .16em; text-transform: uppercase;
+    opacity: .66;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="rule"></div>
+  <div class="topstrip">
+    <span>Global edition</span>
+    <span class="mid">One day &middot; one page</span>
+    <span>No. 340</span>
+  </div>
+  <div class="rule-thin"></div>
+
+  <div class="masthead">
+    <h1>One <span class="light">Day</span></h1>
+    <div class="mast-meta">
+      World news<br>
+      in one image<br>
+      seven stories
+    </div>
+  </div>
+
+  <div class="rule-red"></div>
+
+  <div class="dateline">
+    <div class="day">Saturday <span class="small">5 December</span> 2026</div>
+    <div class="stamp">Compiled 13:00 UTC</div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="lead">
+    <div class="lead-text">
+      <div class="kicker">Lead <span class="sep">/</span> <span class="plain">Middle East &middot; War</span></div>
+      <h2>A fighter goes down over Hormuz,<br>and a drone boat brings the pilot back</h2>
+      <div class="dek">Washington treats an Iranian missile hit as likely but unproven; the cause is still under investigation. The same day, US forces destroyed another Iranian sea drone suspected of laying mines in the strait.</div>
+    </div>
+    <div class="lead-pic">
+      <svg width="118" height="128" viewBox="0 0 120 130" fill="none" stroke="currentColor"
+           stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- canopy -->
+        <path d="M17 47 a43 43 0 0 1 86 0 z" stroke-width="3.4"/>
+        <path d="M41 47 a19 19 0 0 1 38 0" stroke-width="1.9" opacity=".55"/>
+        <path d="M60 4 V47" stroke-width="1.9" opacity=".55"/>
+        <!-- risers -->
+        <path d="M26 47 L57 74" stroke-width="2"/>
+        <path d="M94 47 L63 74" stroke-width="2"/>
+        <!-- pilot -->
+        <circle cx="60" cy="79" r="6" fill="currentColor" stroke="none"/>
+        <path d="M57 86 L54 93" stroke-width="2.8"/>
+        <path d="M63 86 L66 93" stroke-width="2.8"/>
+        <!-- boat -->
+        <g transform="translate(60,108)">
+          <path d="M-33 -6 L33 -6 L23 3 L-23 3 Z" fill="currentColor" stroke="none"/>
+          <path d="M2 -6 L2 -17" stroke-width="2.4"/>
+          <path d="M-4 -17 L9 -17 L7 -23 L-2 -23 Z" fill="currentColor" stroke="none"/>
+        </g>
+        <!-- water -->
+        <path d="M9 122 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0" stroke-width="2.2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(23,13) scale(0.9)">
+            <rect x="-5.5" y="-4.5" width="11" height="9" rx="2.6" fill="currentColor" stroke="none"/>
+            <path d="M-4.5 -3.5 L-11 -10 M4.5 -3.5 L11 -10 M-4.5 3.5 L-11 10 M4.5 3.5 L11 10" stroke-width="2"/>
+            <path d="M-16 -12 H-6 M6 -12 H16 M-16 12 H-6 M6 12 H16" stroke-width="2.2"/>
+          </g>
+          <path d="M4 41 V30 H13 V41" stroke-width="2.1"/>
+          <path d="M16 41 V24 H25 V41" stroke-width="2.1"/>
+          <path d="M28 41 V33 H37 V41" stroke-width="2.1"/>
+          <path d="M2 41 H42" stroke-width="2.6"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">Europe <span class="sep">/</span> <span class="plain">War</span></div>
+        <h3>Russia hits Kyiv and Kaniv with 123 drones and 25 cruise missiles</h3>
+        <p>Four killed, Zelensky says. Most of the drones and every cruise missile were downed, but Patriots are still short.</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- tunnel mouth with fire -->
+          <path d="M6 41 V21 a16 16 0 0 1 32 0 V41"/>
+          <path d="M2 41 H42" stroke-width="2.6"/>
+          <path d="M22 41 V30 c-4 -2 -5 -6 -3 -9 c1 2 2 2.6 3 2.6 c2 -3 2 -6 0 -9 c5 3 8 8 6 13 c-1 3 -3 4 -6 4 Z" fill="currentColor" stroke="none"/>
+          <path d="M14 34 q-3 -2 -4 -5 M30 34 q3 -2 4 -5" stroke-width="1.8" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">Asia <span class="sep">/</span> <span class="plain">Disaster</span></div>
+        <h3>Trailer fire in a Fujian tunnel kills 26</h3>
+        <p>The driver uncoupled his cab and drove out; most of the dead were on a bus left behind in the smoke.</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- mine cart -->
+          <path d="M8 16 H36 L32 32 H12 Z" stroke-width="2.2"/>
+          <circle cx="15" cy="37" r="3.2" stroke-width="2"/>
+          <circle cx="29" cy="37" r="3.2" stroke-width="2"/>
+          <path d="M18 21 H26 M17 26 H27" stroke-width="1.8" opacity=".6"/>
+          <path d="M4 41 H40" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">South Asia <span class="sep">/</span> <span class="plain">Security</span></div>
+        <h3>Gunmen seize hostages at Pakistan's Reko Diq mine</h3>
+        <p>Five killed at Barrick's copper and gold project in Balochistan. About two dozen are still held, two of them Australian.</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 40 V20 H13 V40 Z" fill="currentColor" fill-opacity=".9" stroke-width="0"/>
+          <path d="M15 40 V26 H22 V40 Z" fill="currentColor" fill-opacity=".9" stroke-width="0"/>
+          <path d="M24 40 V31.5 H31 V40 Z" fill="currentColor" fill-opacity=".9" stroke-width="0"/>
+          <path d="M33 40 V36 H40 V40 Z" fill="currentColor" fill-opacity=".9" stroke-width="0"/>
+          <path d="M2 40.5 H42" stroke-width="2.6"/>
+          <path d="M11 13 L35 22" stroke-width="1.9"/>
+          <path d="M28.5 21.5 L35 22 L31.5 16.5" stroke-width="1.9"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">Americas <span class="sep">/</span> <span class="plain">Economy</span></div>
+        <h3>US payrolls fall by 6,000, the first cut this year</h3>
+        <p>November came in under every forecast. Unemployment slipped to 4% only because the workforce shrank.</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- oil drum with drop -->
+          <path d="M13 14 H31 V35 a4 4 0 0 1 -4 4 H17 a4 4 0 0 1 -4 -4 Z" stroke-width="2.2"/>
+          <path d="M13 21 H31 M13 28 H31 M13 34 H31" stroke-width="1.8"/>
+          <ellipse cx="22" cy="14" rx="9" ry="2.8" stroke-width="2.2"/>
+          <path d="M22 3 c-2.4 2.4 -3 4 -3 5.4 a3 3 0 0 0 6 0 c0 -1.4 -0.6 -3 -3 -5.4 Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">Africa <span class="sep">/</span> <span class="plain">Energy</span></div>
+        <h3>Nigeria hands China a stake to restart two refineries</h3>
+        <p>A technical-equity pact covers Port Harcourt and Warri: 335,000 barrels a day of capacity long idle.</p>
+      </div>
+    </div>
+
+    <div class="cell">
+      <div class="cell-pic">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="currentColor"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- trophy -->
+          <path d="M12 6 H32 V16 a10 10 0 0 1 -20 0 Z" stroke-width="2.2"/>
+          <path d="M12 10 H6.5 a6.5 6.5 0 0 0 6.5 6.5 M32 10 H37.5 a6.5 6.5 0 0 1 -6.5 6.5" stroke-width="1.9"/>
+          <path d="M22 26 V32" stroke-width="2.2"/>
+          <path d="M15 38 H29 L27 32 H17 Z" stroke-width="2.2"/>
+        </svg>
+      </div>
+      <div class="cell-body">
+        <div class="kicker">Europe <span class="sep">/</span> <span class="plain">Sport</span></div>
+        <h3>England need only avoid collapse at Wembley</h3>
+        <p>4&ndash;0 up on Ukraine from the first leg, the Lionesses kick off at 17:30 GMT with Brazil in sight.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rail">
+    <div class="rule"></div>
+    <div class="rail-head">Also on the day</div>
+    <ul>
+      <li><b>Space</b>China test-fired an anti-missile interceptor from its Shiyan-33 satellite in late October, Reuters reports; whether it hit is unknown.</li>
+      <li><b>Climate</b>COP31 in Antalya produced no cover decision, but the UN's disaster-risk chief claims &ldquo;tangible progress&rdquo; on adaptation.</li>
+      <li><b>Politics</b>Sweden's Kristersson names Ebba Busch foreign minister in a new cabinet.</li>
+      <li><b>Culture</b>A federal judge lets the Kennedy Center shut its main building for two years, while the bar on Trump's name stands.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <span>Ap &middot; Reuters &middot; BBC &middot; Bloomberg &middot; Kyiv Post &middot; Anadolu</span>
+    <span>5.xii.2026</span>
+  </div>
+
+</div>
+</body>
+</html>
