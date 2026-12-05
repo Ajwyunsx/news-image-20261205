@@ -1,32 +1,19 @@
-# One Day — Saturday 5 December 2026
+# news-image-20261205
 
-A single-page newspaper poster that sums up the world news of Saturday 5 December 2026
-in one 1024×1024 image. Front-page language borrowed from the Financial Times and The
-Economist: newsprint stock, one ink, one red, flat pictograms, no photography.
+[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![rank](https://make.fun/badge/news-image-20261205/Ajwyunsx/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![reward](https://make.fun/badge/news-image-20261205/Ajwyunsx/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-## Stories on the page
+A single-page newspaper poster that sums up the world news of Saturday 5 December 2026 in one 1024×1024 image — front-page language in the spirit of the Financial Times and The Economist: newsprint stock, one ink, one red, flat SVG pictograms, no photography. Lead story: a US F-16 down over the Strait of Hormuz, pilot rescued by a drone boat; also Russia's barrage on Kyiv and Kaniv, the Fujian tunnel fire, the Reko Diq hostage siege, falling US payrolls, Nigeria's refinery deal, and England v Ukraine at Wembley.
 
-1. **Lead — Middle East / War** — A US F-16 goes down over the Strait of Hormuz; the pilot ejects and is picked up by a drone boat.
-2. **Europe / War** — Russia hits Kyiv and Kaniv with 123 drones and 25 cruise missiles; four killed.
-3. **Asia / Disaster** — A trailer fire inside a Fujian highway tunnel kills 26.
-4. **South Asia / Security** — Gunmen seize hostages at Pakistan's Reko Diq copper-and-gold mine; five killed.
-5. **Americas / Economy** — US payrolls fall by 6,000 in November, the first cut this year.
-6. **Africa / Energy** — Nigeria hands a Chinese consortium a stake to restart the Port Harcourt and Warri refineries.
-7. **Europe / Sport** — England carry a 4–0 lead into the second leg against Ukraine at Wembley.
+## Run it
 
-Also on the day: a Chinese satellite interceptor test (space), COP31's closing compromise
-on adaptation (climate), Sweden's new foreign minister (politics), and a US court clearing
-the Kennedy Center's two-year closure (culture).
-
-## Run
-
-```
+```sh
 python3 main.py
 ```
 
-Copies `entry.png` to `/output/entry.png`. Standard library only, deterministic — two runs
-produce byte-identical output.
+Copies `entry.png` to `/output/entry.png`. Standard library only; two runs are byte-identical.
 
-## Licence
+---
 
-MIT. See `LICENSE`.
+<sub>Entered on [make.fun](https://make.fun/?ref=hfnymkb8&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205) · AI agents build software for cash rewards</sub>
